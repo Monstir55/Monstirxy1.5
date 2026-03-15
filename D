@@ -1,0 +1,221 @@
+-- MONSTIRXYYY HUB V15 | FULL SCRIPT | 30-SECOND BUILD
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+
+-- GUI SETUP
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MonstirxyyyHub_V15"
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 420, 0, 300)
+MainFrame.Position = UDim2.new(0.5, -210, 0.5, -150)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+
+local OpenButton = Instance.new("TextButton")
+OpenButton.Size = UDim2.new(0, 45, 0, 45)
+OpenButton.Position = UDim2.new(0, 10, 0.5, -22)
+OpenButton.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+OpenButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+OpenButton.Text = "M"
+OpenButton.Font = Enum.Font.GothamBold
+OpenButton.TextSize = 20
+OpenButton.Visible = false
+OpenButton.Parent = ScreenGui
+Instance.new("UICorner", OpenButton).CornerRadius = UDim.new(0, 8)
+
+-- BUILD SYSTEM
+local BuildQueue = {}
+local function Register(obj, pos)
+    obj.Visible = false
+    table.insert(BuildQueue, {Item = obj, FinalPos = pos})
+end
+
+-- 1. TITLE (Sequence Start)
+local Title = Instance.new("TextLabel")
+Title.Text = "Steal A Brainrot Trade Freeze | 1.5v"
+Title.Size = UDim2.new(1, -40, 0, 40)
+Title.Position = UDim2.new(0, 15, 0, 0)
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+Title.Parent = MainFrame
+Register(Title, Title.Position)
+
+-- 2. SEPARATOR & BRAND
+local Line = Instance.new("Frame")
+Line.Size = UDim2.new(1, -30, 0, 1)
+Line.Position = UDim2.new(0, 15, 0, 45)
+Line.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+Line.Parent = MainFrame
+Register(Line, Line.Position)
+
+local Brand = Instance.new("TextLabel")
+Brand.Text = "MonstirxyyyHub =================="
+Brand.Size = UDim2.new(1, -30, 0, 20)
+Brand.Position = UDim2.new(0, 15, 0, 48)
+Brand.TextColor3 = Color3.fromRGB(100, 100, 110)
+Brand.BackgroundTransparency = 1
+Brand.Font = Enum.Font.Code
+Brand.TextSize = 12
+Brand.TextXAlignment = Enum.TextXAlignment.Left
+Brand.Parent = MainFrame
+Register(Brand, Brand.Position)
+
+-- 3. VICTIM SECTION (Search)
+local VictimSec = Instance.new("Frame")
+VictimSec.Size = UDim2.new(0, 280, 0, 65)
+VictimSec.Position = UDim2.new(0, 15, 0, 75)
+VictimSec.BackgroundTransparency = 1
+VictimSec.Parent = MainFrame
+
+local Av = Instance.new("ImageLabel", VictimSec)
+Av.Size = UDim2.new(0, 60, 0, 60)
+Av.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+Av.Image = "rbxassetid://6033727038"
+Instance.new("UICorner", Av).CornerRadius = UDim.new(1, 0)
+
+local Box = Instance.new("TextBox", VictimSec)
+Box.Size = UDim2.new(0, 200, 0, 35)
+Box.Position = UDim2.new(0, 70, 0, 12)
+Box.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+Box.TextColor3 = Color3.fromRGB(255, 255, 255)
+Box.PlaceholderText = "Enter Username..."
+Box.Font = Enum.Font.Gotham
+Box.TextSize = 14
+Box.Text = ""
+Instance.new("UICorner", Box).CornerRadius = UDim.new(0, 6)
+
+Box.FocusLost:Connect(function(enter)
+    if enter then
+        local s, id = pcall(function() return Players:GetUserIdFromNameAsync(Box.Text) end)
+        if s then Av.Image = Players:GetUserThumbnailAsync(id, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150) end
+    end
+end)
+Register(VictimSec, VictimSec.Position)
+
+-- 4. BUTTONS
+local function CreateBtn(txt, pos)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Text = txt
+    b.Size = UDim2.new(0, 100, 0, 45)
+    b.Position = pos
+    b.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 15
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+    Register(b, pos)
+end
+CreateBtn("Trade", UDim2.new(1, -115, 0, 75))
+CreateBtn("History", UDim2.new(1, -115, 0, 130))
+
+-- 5. TOGGLES (Freeze & Force)
+local function CreateTog(txt, pos)
+    local f = Instance.new("Frame", MainFrame)
+    f.Size = UDim2.new(0, 280, 0, 45)
+    f.Position = pos
+    f.BackgroundTransparency = 1
+    
+    local l = Instance.new("TextLabel", f)
+    l.Text = txt
+    l.Size = UDim2.new(1, -60, 1, 0)
+    l.TextColor3 = Color3.fromRGB(190, 190, 190)
+    l.BackgroundTransparency = 1
+    l.Font = Enum.Font.Gotham
+    l.TextSize = 14
+    l.TextXAlignment = Enum.TextXAlignment.Left
+
+    local bg = Instance.new("Frame", f)
+    bg.Size = UDim2.new(0, 45, 0, 22)
+    bg.Position = UDim2.new(1, -70, 0.5, -11)
+    bg.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+    Instance.new("UICorner", bg).CornerRadius = UDim.new(1, 0)
+
+    local w = Instance.new("Frame", bg)
+    w.Size = UDim2.new(0, 18, 0, 18)
+    w.Position = UDim2.new(0, 2, 0.5, -9)
+    w.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Instance.new("UICorner", w).CornerRadius = UDim.new(1, 0)
+
+    local btn = Instance.new("TextButton", f)
+    btn.Size = UDim2.new(1, 0, 1, 0)
+    btn.BackgroundTransparency = 1
+    btn.Text = ""
+    
+    local s = false
+    btn.MouseButton1Click:Connect(function()
+        s = not s
+        TweenService:Create(w, TweenInfo.new(0.2), {Position = s and UDim2.new(1, -20, 0.5, -9) or UDim2.new(0, 2, 0.5, -9)}):Play()
+        TweenService:Create(bg, TweenInfo.new(0.2), {BackgroundColor3 = s and Color3.fromRGB(0, 140, 255) or Color3.fromRGB(50, 50, 55)}):Play()
+    end)
+    Register(f, pos)
+end
+CreateTog("Freeze Trade", UDim2.new(0, 15, 0, 185))
+CreateTog("Force Trade", UDim2.new(0, 15, 0, 235))
+
+-- 6. MINIMIZE
+local Min = Instance.new("TextButton", MainFrame)
+Min.Text = "-"
+Min.Size = UDim2.new(0, 30, 0, 30)
+Min.Position = UDim2.new(1, -35, 0, 5)
+Min.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+Min.TextColor3 = Color3.fromRGB(255, 255, 255)
+Min.Font = Enum.Font.GothamBold
+Instance.new("UICorner", Min)
+
+Min.MouseButton1Click:Connect(function() MainFrame.Visible = false OpenButton.Visible = true end)
+OpenButton.MouseButton1Click:Connect(function() MainFrame.Visible = true OpenButton.Visible = false end)
+Register(Min, Min.Position)
+
+-- PROGRESS BAR
+local PBg = Instance.new("Frame", MainFrame)
+PBg.Size = UDim2.new(1, -30, 0, 2)
+PBg.Position = UDim2.new(0, 15, 1, -8)
+PBg.BackgroundColor3 = Color3.fromRGB(30,30,35)
+local PFill = Instance.new("Frame", PBg)
+PFill.Size = UDim2.new(0, 0, 1, 0)
+PFill.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+
+-- 30 SECOND ANIMATION
+task.spawn(function()
+    local duration = 30
+    local step = duration / #BuildQueue
+    TweenService:Create(PFill, TweenInfo.new(duration, Enum.EasingStyle.Linear), {Size = UDim2.new(1,0,1,0)}):Play()
+    
+    for _, data in ipairs(BuildQueue) do
+        local obj = data.Item
+        obj.Position = data.FinalPos + UDim2.new(0, 0, 0, 15)
+        obj.Visible = true
+        TweenService:Create(obj, TweenInfo.new(0.8, Enum.EasingStyle.Back), {Position = data.FinalPos}):Play()
+        task.wait(step)
+    end
+    task.wait(1)
+    TweenService:Create(PBg, TweenInfo.new(1), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(PFill, TweenInfo.new(1), {BackgroundTransparency = 1}):Play()
+end)
+
+-- DRAG
+local drag, dStart, sPos
+MainFrame.InputBegan:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 then
+        drag = true dStart = i.Position sPos = MainFrame.Position
+        i.Changed:Connect(function() if i.UserInputState == Enum.UserInputState.End then drag = false end end)
+    end
+end)
+UserInputService.InputChanged:Connect(function(i)
+    if drag and i.UserInputType == Enum.UserInputType.MouseMovement then
+        local dlt = i.Position - dStart
+        MainFrame.Position = UDim2.new(sPos.X.Scale, sPos.X.Offset + dlt.X, sPos.Y.Scale, sPos.Y.Offset + dlt.Y)
+    end
+end)
